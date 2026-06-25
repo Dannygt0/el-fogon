@@ -8,7 +8,7 @@ pedido queda registrado en un historial.
  
 Proyecto final del curso de JavaScript / desarrollo frontend.
  
-**Demo en vivo:** https://danny-gt.github.io/el-fogon/
+**Demo en vivo:** https://dannygt0.github.io/el-fogon/
  
 ## Funcionalidades
  
