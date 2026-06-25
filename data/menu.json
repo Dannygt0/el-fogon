@@ -1,0 +1,189 @@
+[
+  {
+    "id": 1,
+    "nombre": "Guacamole con totopos",
+    "categoria": "entradas",
+    "precio": 45,
+    "descripcion": "Aguacate machacado al momento con totopos de maíz crujientes.",
+    "ingredientes": ["aguacate", "cebolla morada", "cilantro", "limón", "chile verde", "sal"],
+    "alergenos": [],
+    "historia": "Su nombre viene del náhuatl 'ahuacamolli', salsa de aguacate. Era parte de la mesa mesoamericana mucho antes de la llegada de los españoles.",
+    "imagenQuery": "guacamole tortilla chips"
+  },
+  {
+    "id": 2,
+    "nombre": "Tostadas de frijol",
+    "categoria": "entradas",
+    "precio": 38,
+    "descripcion": "Tres tostadas con frijol volteado, queso seco y salsa de tomate.",
+    "ingredientes": ["tortilla frita", "frijol negro", "queso seco", "salsa de tomate"],
+    "alergenos": ["lácteos"],
+    "historia": "Las tostadas nacieron como una forma de aprovechar la tortilla del día anterior, dorándola hasta quedar crujiente.",
+    "imagenQuery": "bean tostada mexican"
+  },
+  {
+    "id": 3,
+    "nombre": "Empanadas de loroco",
+    "categoria": "entradas",
+    "precio": 42,
+    "descripcion": "Empanadas crujientes rellenas de loroco y queso fresco.",
+    "ingredientes": ["masa de trigo", "loroco", "queso fresco"],
+    "alergenos": ["gluten", "lácteos"],
+    "historia": "El loroco es un botón floral centroamericano de aroma intenso, muy usado en la cocina guatemalteca y salvadoreña.",
+    "imagenQuery": "empanadas pastry"
+  },
+  {
+    "id": 4,
+    "nombre": "Caldo de hongos",
+    "categoria": "entradas",
+    "precio": 40,
+    "descripcion": "Caldo claro de hongos silvestres con hierbabuena y chile guaque.",
+    "ingredientes": ["hongos silvestres", "hierbabuena", "chile guaque", "cebolla"],
+    "alergenos": [],
+    "historia": "En la temporada de lluvias, la recolección de hongos silvestres en el altiplano es toda una tradición familiar.",
+    "imagenQuery": "mushroom soup bowl"
+  },
+  {
+    "id": 5,
+    "nombre": "Pepián de pollo",
+    "categoria": "principales",
+    "precio": 85,
+    "descripcion": "Guiso espeso de semillas tostadas con pollo, papa y güisquil.",
+    "ingredientes": ["pollo", "pepitoria", "ajonjolí", "tomate", "chiles secos", "papa", "güisquil"],
+    "alergenos": ["ajonjolí"],
+    "historia": "Considerado uno de los platos más antiguos del país y declarado Patrimonio Cultural Intangible de la Nación.",
+    "imagenQuery": "guatemalan pepian stew"
+  },
+  {
+    "id": 6,
+    "nombre": "Hilachas",
+    "categoria": "principales",
+    "precio": 78,
+    "descripcion": "Carne de res deshebrada en salsa de tomate y verduras, con arroz.",
+    "ingredientes": ["res deshebrada", "tomate", "papa", "zanahoria", "arroz"],
+    "alergenos": [],
+    "historia": "Su nombre describe la carne 'deshilachada' a mano, una técnica heredada para suavizar cortes económicos.",
+    "imagenQuery": "shredded beef stew"
+  },
+  {
+    "id": 7,
+    "nombre": "Carne asada con chirmol",
+    "categoria": "principales",
+    "precio": 110,
+    "descripcion": "Lomo a la brasa, chirmol asado, frijoles y tortillas hechas a mano.",
+    "ingredientes": ["lomo de res", "tomate asado", "cebolla", "frijoles", "tortillas"],
+    "alergenos": [],
+    "historia": "El chirmol, salsa de tomate asado, acompaña la carne a la brasa en las reuniones de fin de semana guatemaltecas.",
+    "imagenQuery": "grilled steak plate"
+  },
+  {
+    "id": 8,
+    "nombre": "Tacos al pastor",
+    "categoria": "principales",
+    "precio": 65,
+    "descripcion": "Orden de cuatro tacos de cerdo adobado, piña, cebolla y cilantro.",
+    "ingredientes": ["cerdo adobado", "achiote", "piña", "cebolla", "tortilla de maíz"],
+    "alergenos": [],
+    "historia": "El pastor combina la técnica del shawarma libanés con el adobo local, fruto de la migración a inicios del siglo XX.",
+    "imagenQuery": "tacos al pastor"
+  },
+  {
+    "id": 9,
+    "nombre": "Chiles rellenos",
+    "categoria": "principales",
+    "precio": 72,
+    "descripcion": "Chiles capeados rellenos de picadillo, bañados en salsa de tomate.",
+    "ingredientes": ["chile pimiento", "picadillo de res", "huevo", "pan rallado", "salsa de tomate"],
+    "alergenos": ["huevo", "gluten"],
+    "historia": "El capeado con huevo batido es una técnica de origen colonial que se volvió sello de la cocina del istmo.",
+    "imagenQuery": "stuffed peppers dish"
+  },
+  {
+    "id": 10,
+    "nombre": "Pollo en jocón",
+    "categoria": "principales",
+    "precio": 80,
+    "descripcion": "Pollo en salsa verde de tomate, cilantro y semilla de ayote.",
+    "ingredientes": ["pollo", "tomate verde", "cilantro", "semilla de ayote", "chile"],
+    "alergenos": [],
+    "historia": "El jocón es uno de los cuatro recados clásicos de la cocina guatemalteca, reconocible por su color verde intenso.",
+    "imagenQuery": "chicken green sauce"
+  },
+  {
+    "id": 11,
+    "nombre": "Rellenitos de plátano",
+    "categoria": "postres",
+    "precio": 35,
+    "descripcion": "Plátano maduro relleno de frijol dulce, rebozado y espolvoreado.",
+    "ingredientes": ["plátano maduro", "frijol dulce", "azúcar"],
+    "alergenos": [],
+    "historia": "Un dulce callejero que aprovecha el plátano muy maduro y el frijol, dos básicos de la despensa local.",
+    "imagenQuery": "fried plantain dessert"
+  },
+  {
+    "id": 12,
+    "nombre": "Mole de plátano",
+    "categoria": "postres",
+    "precio": 38,
+    "descripcion": "Plátano en salsa de chocolate, chile y ajonjolí tostado.",
+    "ingredientes": ["plátano", "chocolate", "chile", "ajonjolí"],
+    "alergenos": ["ajonjolí"],
+    "historia": "A diferencia del mole mexicano, esta versión dulce convierte el recado en un postre típico de feria.",
+    "imagenQuery": "chocolate plantain dessert"
+  },
+  {
+    "id": 13,
+    "nombre": "Flan de la casa",
+    "categoria": "postres",
+    "precio": 40,
+    "descripcion": "Flan de huevo con caramelo oscuro y un toque de canela.",
+    "ingredientes": ["huevo", "leche", "azúcar", "canela"],
+    "alergenos": ["huevo", "lácteos"],
+    "historia": "Herencia de la repostería española, el flan se adaptó con el caramelo oscuro y la canela de la región.",
+    "imagenQuery": "caramel flan dessert"
+  },
+  {
+    "id": 14,
+    "nombre": "Horchata",
+    "categoria": "bebidas",
+    "precio": 22,
+    "descripcion": "Bebida fría de arroz, semilla de morro y especias, endulzada con panela.",
+    "ingredientes": ["arroz", "semilla de morro", "canela", "panela"],
+    "alergenos": ["frutos secos"],
+    "historia": "La horchata centroamericana se distingue por la semilla de morro, que le da su sabor y textura particular.",
+    "imagenQuery": "horchata drink glass"
+  },
+  {
+    "id": 15,
+    "nombre": "Rosa de Jamaica",
+    "categoria": "bebidas",
+    "precio": 22,
+    "descripcion": "Infusión fría de flor de jamaica, ligeramente endulzada.",
+    "ingredientes": ["flor de jamaica", "azúcar", "agua"],
+    "alergenos": [],
+    "historia": "La flor de jamaica llegó con las rutas comerciales y se quedó como refresco fresco para el clima cálido.",
+    "imagenQuery": "hibiscus tea drink"
+  },
+  {
+    "id": 16,
+    "nombre": "Café de Antigua",
+    "categoria": "bebidas",
+    "precio": 25,
+    "descripcion": "Café de altura recién pasado, de tueste medio.",
+    "ingredientes": ["café de altura"],
+    "alergenos": [],
+    "historia": "Los suelos volcánicos de Antigua producen uno de los cafés más reconocidos de Guatemala a nivel mundial.",
+    "imagenQuery": "coffee cup black"
+  },
+  {
+    "id": 17,
+    "nombre": "Limonada con hierbabuena",
+    "categoria": "bebidas",
+    "precio": 24,
+    "descripcion": "Limón exprimido al momento con hojas de hierbabuena.",
+    "ingredientes": ["limón", "hierbabuena", "azúcar", "agua"],
+    "alergenos": [],
+    "historia": "Una bebida sencilla de patio, donde la hierbabuena fresca crece casi en cualquier rincón con sombra.",
+    "imagenQuery": "mint lemonade glass"
+  }
+]

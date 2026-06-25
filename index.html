@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>El Fogón · Restaurante digital</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=DM+Sans:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style type="text/tailwindcss">
+    @theme {
+      --color-espresso: #241c17;
+      --color-espresso-suave: #322822;
+      --color-papel: #f4ede2;
+      --color-blanco: #fffdfa;
+      --color-ambar: #e8852b;
+      --color-ambar-oscuro: #c96d18;
+      --color-hierba: #3f7a4e;
+      --color-hierba-oscuro: #2f5d3b;
+      --color-tomate: #c5482f;
+      --color-tinta: #2a211b;
+      --color-apagado: #8a7e70;
+      --color-borde: #e4d8c7;
+      --font-display: "Fraunces", Georgia, serif;
+      --font-body: "DM Sans", system-ui, sans-serif;
+      --font-ticket: "DM Mono", monospace;
+    }
+  </style>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="font-body bg-papel text-tinta min-h-screen">
+  <div id="auth" class="fixed inset-0 z-50 bg-espresso flex items-center justify-center p-5" hidden>
+    <div class="w-full max-w-sm bg-blanco rounded-2xl p-7 shadow-2xl">
+      <div class="text-center mb-5">
+        <span class="inline-grid place-items-center w-12 h-12 rounded-xl bg-ambar text-espresso font-display font-bold text-xl mx-auto">EF</span>
+        <h2 class="font-display font-semibold text-2xl mt-3">El Fogón</h2>
+        <p class="text-sm text-apagado">Ingresá para tomar pedidos</p>
+      </div>
+
+      <div class="flex bg-papel rounded-full p-1 mb-5">
+        <button id="tab-login" class="flex-1 text-sm font-semibold py-2 rounded-full bg-blanco shadow-sm" type="button">Iniciar sesión</button>
+        <button id="tab-registro" class="flex-1 text-sm font-semibold py-2 rounded-full text-apagado" type="button">Crear cuenta</button>
+      </div>
+
+      <div class="flex flex-col gap-3">
+        <label id="auth-campo-nombre" class="flex-col gap-1 hidden">
+          <span class="text-[0.72rem] font-semibold text-apagado uppercase tracking-wide">Nombre</span>
+          <input id="auth-nombre" type="text" maxlength="40" autocomplete="name"
+            class="campo__input border border-borde rounded-lg px-3 py-2.5 text-sm outline-none w-full" />
+        </label>
+        <label class="flex flex-col gap-1">
+          <span class="text-[0.72rem] font-semibold text-apagado uppercase tracking-wide">Correo</span>
+          <input id="auth-email" type="email" autocomplete="email"
+            class="campo__input border border-borde rounded-lg px-3 py-2.5 text-sm outline-none" />
+        </label>
+        <label class="flex flex-col gap-1">
+          <span class="text-[0.72rem] font-semibold text-apagado uppercase tracking-wide">Contraseña</span>
+          <input id="auth-password" type="password" autocomplete="current-password" minlength="6"
+            class="campo__input border border-borde rounded-lg px-3 py-2.5 text-sm outline-none" />
+        </label>
+
+        <p id="auth-error" class="text-sm text-tomate" hidden></p>
+
+        <button id="auth-enviar" class="bg-hierba hover:bg-hierba-oscuro text-white font-bold py-3 rounded-xl transition mt-1" type="button">
+          Iniciar sesión
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <header class="flex items-center justify-between gap-4 flex-wrap px-5 md:px-8 py-4 bg-espresso text-papel sticky top-0 z-20">
+    <div class="flex items-center gap-3">
+      <span class="inline-grid place-items-center w-11 h-11 rounded-xl bg-ambar text-espresso font-display font-bold text-xl">EF</span>
+      <div>
+        <h1 class="font-display font-semibold text-2xl leading-none">El Fogón</h1>
+        <p class="text-xs text-papel/70 mt-1">Restaurante digital · cocina guatemalteca</p>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-3">
+      <div id="servicio" class="flex bg-espresso-suave rounded-full p-1" role="group" aria-label="Tipo de servicio">
+        <button class="servicio__opcion is-activa text-sm font-semibold px-4 py-2 rounded-full" data-servicio="local" type="button">En el local</button>
+        <button class="servicio__opcion text-sm font-semibold px-4 py-2 rounded-full" data-servicio="llevar" type="button">Para llevar</button>
+      </div>
+      <button id="ver-historial" class="text-sm font-semibold px-4 py-2 rounded-full border border-papel/30 hover:bg-espresso-suave transition" type="button">
+        Historial
+      </button>
+      <div id="usuario" class="flex items-center gap-2" hidden>
+        <span id="usuario-email" class="text-sm text-papel/80 hidden sm:inline"></span>
+        <button id="cerrar-sesion" class="text-sm font-semibold px-4 py-2 rounded-full bg-ambar text-espresso hover:bg-ambar-oscuro hover:text-papel transition" type="button">
+          Cerrar sesión
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="grid lg:grid-cols-[1fr_380px] gap-7 max-w-[1240px] mx-auto px-5 md:px-8 pt-7 pb-24 items-start">
+    <section aria-label="Menú">
+      <div class="flex gap-3 flex-wrap mb-4">
+        <div class="flex items-center gap-2 flex-1 min-w-[240px] bg-blanco border border-borde rounded-xl px-4">
+          <svg class="w-4 h-4 text-apagado shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" /><line x1="21" y1="21" x2="16.65" y2="16.65" />
+          </svg>
+          <input id="busqueda" type="search" placeholder="Buscar un platillo…" autocomplete="off"
+            class="flex-1 bg-transparent outline-none text-[0.95rem] py-3" aria-label="Buscar platillo" />
+        </div>
+        <label class="flex items-center gap-2">
+          <span class="text-sm font-semibold text-apagado">Ordenar</span>
+          <select id="orden" class="text-sm py-3 px-3.5 border border-borde rounded-xl bg-blanco cursor-pointer" aria-label="Ordenar menú">
+            <option value="nombre">Nombre (A–Z)</option>
+            <option value="precio-asc">Precio (menor a mayor)</option>
+            <option value="precio-desc">Precio (mayor a menor)</option>
+          </select>
+        </label>
+      </div>
+
+      <div id="categorias" class="flex gap-2.5 flex-wrap mb-6" role="tablist" aria-label="Categorías"></div>
+
+      <div id="grilla" class="grid grid-cols-1 sm:grid-cols-2 gap-4" aria-live="polite"></div>
+    </section>
+
+    <aside id="panel" class="flex flex-col gap-3.5 lg:sticky lg:top-24" aria-label="Tu pedido">
+      <div class="ticket bg-blanco p-5">
+        <div class="flex items-baseline justify-between border-b border-dashed border-borde pb-3">
+          <p class="font-display font-semibold text-xl">Ordenes</p>
+          <p id="ticket-servicio" class="font-ticket text-xs text-apagado uppercase tracking-wide">En el local</p>
+        </div>
+
+        <div class="flex gap-3 py-3.5 border-b border-dashed border-borde">
+          <label id="campo-mesa" class="flex flex-col gap-1 max-w-[80px]">
+            <span class="text-[0.72rem] font-semibold text-apagado uppercase tracking-wide">Mesa</span>
+            <input id="mesa" type="number" min="1" max="60" placeholder="Nº"
+              class="campo__input border border-borde rounded-lg px-2.5 py-2 text-sm outline-none" />
+          </label>
+          <label class="flex flex-col gap-1 flex-1">
+            <span class="text-[0.72rem] font-semibold text-apagado uppercase tracking-wide">A nombre de</span>
+            <input id="cliente" type="text" placeholder="Nombre" maxlength="40"
+              class="campo__input border border-borde rounded-lg px-2.5 py-2 text-sm outline-none" />
+          </label>
+        </div>
+
+        <label class="flex flex-col gap-1 py-3.5 border-b border-dashed border-borde">
+          <span class="text-[0.72rem] font-semibold text-apagado uppercase tracking-wide">Alergias o notas</span>
+          <textarea id="alergias" rows="2" maxlength="160" placeholder="Ej. sin ajonjolí, sin lácteos…"
+            class="campo__input border border-borde rounded-lg px-2.5 py-2 text-sm outline-none resize-none"></textarea>
+        </label>
+
+        <div id="lineas" aria-live="polite"></div>
+
+        <div id="vacio" class="text-center text-apagado pt-7 pb-2">
+          <span class="block text-sm">Tu carrito está vacio.</span>
+          <span class="block text-xs opacity-80 mt-1">Agregá platillos desde el menú para empezar.</span>
+        </div>
+
+        <div id="totales" class="pt-3.5" hidden>
+          <div class="flex justify-between text-sm text-apagado py-1">
+            <span>Subtotal</span>
+            <span id="subtotal" class="font-ticket">Q0.00</span>
+          </div>
+          <div class="flex justify-between text-sm text-apagado py-1">
+            <span id="cargo-etiqueta">Servicio (10%)</span>
+            <span id="cargo" class="font-ticket">Q0.00</span>
+          </div>
+          <div class="flex justify-between border-t border-dashed border-borde mt-1.5 pt-2.5 font-display text-lg font-semibold">
+            <span>Total</span>
+            <span id="total" class="font-ticket">Q0.00</span>
+          </div>
+        </div>
+      </div>
+
+      <button id="confirmar" class="bg-hierba hover:bg-hierba-oscuro disabled:bg-apagado disabled:opacity-50 disabled:cursor-not-allowed text-white font-bold text-base py-4 rounded-xl transition" type="button">
+        Enviar pedido a cocina
+      </button>
+    </aside>
+  </main>
+
+  <button id="abrir-pedido" class="lg:hidden fixed bottom-4 left-1/2 -translate-x-1/2 inline-flex items-center gap-3 bg-espresso text-papel font-bold text-[0.95rem] px-6 py-3.5 rounded-full shadow-2xl z-30" type="button" hidden>
+    <span id="flotante-cantidad" class="bg-ambar text-espresso font-ticket rounded-full px-2.5 py-0.5 text-sm">0</span>
+    Ver pedido
+    <span id="flotante-total" class="font-ticket text-sm">Q0.00</span>
+  </button>
+
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.all.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
